@@ -1,0 +1,969 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PaperTools - Literature Research Assistant",
+    "description": "A FastAPI-based microservice for literature research assistance",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/tasks": {
+      "get": {
+        "summary": "List Tasks",
+        "description": "列出所有任务（可选功能）",
+        "operationId": "list_tasks_tasks_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Task",
+        "description": "创建新的爬虫任务",
+        "operationId": "create_task_tasks_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/status/{task_id}": {
+      "get": {
+        "summary": "Get Task Status",
+        "description": "获取任务状态",
+        "operationId": "get_task_status_status__task_id__get",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Task Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskStatus"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{task_id}": {
+      "delete": {
+        "summary": "Delete Task",
+        "description": "删除任务（可选功能）",
+        "operationId": "delete_task_tasks__task_id__delete",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Task Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health Check",
+        "description": "健康检查端点",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tags/generate": {
+      "post": {
+        "summary": "Generate Tags",
+        "description": "生成标签",
+        "operationId": "generate_tags_tags_generate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TagGenerationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TagGenerationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tags/{task_id}": {
+      "get": {
+        "summary": "Get Tags",
+        "description": "获取任务的所有标签信息",
+        "operationId": "get_tags_tags__task_id__get",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Task Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TagsListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tags/{task_id}/{session_id}": {
+      "delete": {
+        "summary": "Delete Tag Session",
+        "description": "删除指定的标签会话",
+        "operationId": "delete_tag_session_tags__task_id___session_id__delete",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Task Id"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tagging/run": {
+      "post": {
+        "summary": "Run Batch Tagging",
+        "description": "启动批量标注任务",
+        "operationId": "run_batch_tagging_tagging_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchTaggingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchTaggingResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tagging/status/{task_id}/{session_id}": {
+      "get": {
+        "summary": "Get Tagging Status",
+        "description": "获取指定会话的批量标注状态",
+        "operationId": "get_tagging_status_tagging_status__task_id___session_id__get",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Task Id"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchTaggingStatusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tagging/stop/{task_id}/{session_id}": {
+      "post": {
+        "summary": "Stop Batch Tagging",
+        "description": "停止正在运行的批量标注任务",
+        "operationId": "stop_batch_tagging_tagging_stop__task_id___session_id__post",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Task Id"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tagging/results/{task_id}/{session_id}": {
+      "get": {
+        "summary": "Get Tagging Results",
+        "description": "下载标注结果文件",
+        "operationId": "get_tagging_results_tagging_results__task_id___session_id__get",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Task Id"
+            }
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BatchTaggingRequest": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "title": "Task Id",
+            "description": "要处理的任务ID"
+          },
+          "session_id": {
+            "type": "integer",
+            "title": "Session Id",
+            "description": "标签生成会话ID"
+          },
+          "batch_size": {
+            "type": "integer",
+            "title": "Batch Size",
+            "description": "批处理大小，目前固定为1",
+            "default": 1
+          }
+        },
+        "type": "object",
+        "required": [
+          "task_id",
+          "session_id"
+        ],
+        "title": "BatchTaggingRequest",
+        "description": "批量标注请求模型"
+      },
+      "BatchTaggingResponse": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "title": "Task Id",
+            "description": "任务ID"
+          },
+          "session_id": {
+            "type": "integer",
+            "title": "Session Id",
+            "description": "会话ID"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "description": "响应消息"
+          },
+          "status_endpoint": {
+            "type": "string",
+            "title": "Status Endpoint",
+            "description": "状态查询端点"
+          }
+        },
+        "type": "object",
+        "required": [
+          "task_id",
+          "session_id",
+          "message",
+          "status_endpoint"
+        ],
+        "title": "BatchTaggingResponse",
+        "description": "批量标注响应模型"
+      },
+      "BatchTaggingStatus": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "状态：not_started, running, completed, failed"
+          },
+          "progress": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Progress",
+            "description": "进度信息"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "description": "状态消息",
+            "default": ""
+          },
+          "results_file": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Results File",
+            "description": "结果文件名"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At",
+            "description": "开始时间"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At",
+            "description": "完成时间"
+          },
+          "error_info": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Info",
+            "description": "错误信息"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "BatchTaggingStatus",
+        "description": "批量标注状态模型"
+      },
+      "BatchTaggingStatusResponse": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "title": "Task Id"
+          },
+          "session_id": {
+            "type": "integer",
+            "title": "Session Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BatchTaggingStatus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "task_id",
+          "session_id",
+          "status"
+        ],
+        "title": "BatchTaggingStatusResponse",
+        "description": "批量标注状态响应模型"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ProgressData": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "default": 0
+          },
+          "downloaded": {
+            "type": "integer",
+            "title": "Downloaded",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "title": "ProgressData",
+        "description": "Represents the progress details of a scraping task."
+      },
+      "TagGenerationRequest": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "title": "Task Id",
+            "description": "要处理的任务ID"
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt",
+            "description": "用户的引导提示"
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Id",
+            "description": "会话ID，如果不提供则自动生成新的会话ID"
+          }
+        },
+        "type": "object",
+        "required": [
+          "task_id",
+          "prompt"
+        ],
+        "title": "TagGenerationRequest",
+        "description": "标签生成请求模型"
+      },
+      "TagGenerationResponse": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "title": "Task Id",
+            "description": "任务ID"
+          },
+          "session_id": {
+            "type": "integer",
+            "title": "Session Id",
+            "description": "会话ID"
+          },
+          "generated_tags": {
+            "items": {
+              "$ref": "#/components/schemas/TagWithExplanation"
+            },
+            "type": "array",
+            "title": "Generated Tags",
+            "description": "生成的标签列表"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "description": "响应消息"
+          }
+        },
+        "type": "object",
+        "required": [
+          "task_id",
+          "session_id",
+          "generated_tags",
+          "message"
+        ],
+        "title": "TagGenerationResponse",
+        "description": "标签生成响应模型"
+      },
+      "TagSession": {
+        "properties": {
+          "session_id": {
+            "type": "integer",
+            "title": "Session Id"
+          },
+          "timestamp": {
+            "type": "string",
+            "title": "Timestamp"
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt"
+          },
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/TagWithExplanation"
+            },
+            "type": "array",
+            "title": "Tags"
+          },
+          "model_used": {
+            "type": "string",
+            "title": "Model Used"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "completed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "timestamp",
+          "prompt",
+          "tags",
+          "model_used"
+        ],
+        "title": "TagSession",
+        "description": "标签生成会话模型"
+      },
+      "TagWithExplanation": {
+        "properties": {
+          "tag": {
+            "type": "string",
+            "title": "Tag",
+            "description": "标签名称"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation",
+            "description": "标签解释"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tag",
+          "explanation"
+        ],
+        "title": "TagWithExplanation",
+        "description": "带解释的标签模型"
+      },
+      "TagsListResponse": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "title": "Task Id"
+          },
+          "article_title": {
+            "type": "string",
+            "title": "Article Title"
+          },
+          "total_sessions": {
+            "type": "integer",
+            "title": "Total Sessions"
+          },
+          "sessions": {
+            "items": {
+              "$ref": "#/components/schemas/TagSession"
+            },
+            "type": "array",
+            "title": "Sessions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "task_id",
+          "article_title",
+          "total_sessions",
+          "sessions"
+        ],
+        "title": "TagsListResponse",
+        "description": "标签列表响应模型"
+      },
+      "TaskRequest": {
+        "properties": {
+          "article_title": {
+            "type": "string",
+            "title": "Article Title",
+            "description": "The title of the article to scrape."
+          }
+        },
+        "type": "object",
+        "required": [
+          "article_title"
+        ],
+        "title": "TaskRequest",
+        "description": "Represents the request body for creating a new scraping task."
+      },
+      "TaskResponse": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "title": "Task Id",
+            "description": "A unique identifier for the created task."
+          },
+          "status_endpoint": {
+            "type": "string",
+            "title": "Status Endpoint",
+            "description": "The API endpoint to check the task status."
+          }
+        },
+        "type": "object",
+        "required": [
+          "task_id",
+          "status_endpoint"
+        ],
+        "title": "TaskResponse",
+        "description": "Represents the response after a task has been successfully created."
+      },
+      "TaskStatus": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "title": "Task Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "Current status of the task (e.g., 'pending', 'running', 'completed', 'failed')."
+          },
+          "progress": {
+            "$ref": "#/components/schemas/ProgressData"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "description": "A human-readable message describing the current state."
+          },
+          "error_info": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Info",
+            "description": "Details about any error that occurred."
+          },
+          "tag_generation_status": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tag Generation Status"
+          },
+          "batch_tagging_status": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Tagging Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "task_id",
+          "status",
+          "message"
+        ],
+        "title": "TaskStatus",
+        "description": "Represents the overall status of a scraping task."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

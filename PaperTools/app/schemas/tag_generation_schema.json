@@ -1,0 +1,21 @@
+{
+  "type": "array",
+  "description": "A list of key tags and their explanations extracted from the research paper.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "tag": {
+        "type": "string",
+        "description": "A concise, English tag identifying a key point of interest (e.g., 'ResNet-50', 'COCO')."
+      },
+      "explanation": {
+        "type": "string",
+        "description": "A detailed explanation of the tag, providing context or specific findings from the paper."
+      }
+    },
+    "required": [
+      "tag",
+      "explanation"
+    ]
+  }
+}

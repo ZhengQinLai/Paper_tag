@@ -1,0 +1,108 @@
+# 应用配置
+output_dir: "output"
+log_level: "INFO"
+max_concurrent_tasks: 5
+task_timeout: 3600  # 1小时
+
+# VNC配置
+vnc:
+  display: ":1"
+  vnc_port: 5900
+  novnc_port: 7999
+  host: "0.0.0.0"
+
+# 服务配置
+server:
+  host: "0.0.0.0"
+  port: 8000
+
+# 爬虫配置
+scraper:
+  chromedriver_path: "/home/laizhq/project/PaperFinder/chromedriver"
+  max_citation_pages: 100
+  headless: false
+  # 代理服务器列表，按优先级排序
+  proxy_servers: [10029, 10032, 10033, 10034, 10035, 10036, 10037, 10038, 10039, 10040]
+  # 谷歌学术爬虫使用的代理（默认使用第一个）
+  scholar_proxy_index: 0
+  # PDF下载配置
+  download_threads: 5  # 下载线程数
+  max_retry_attempts: 3  # 最大重试次数
+  download_timeout: 30
+  page_load_timeout: 10
+  # 下载方案选择: "cdp", "simple", "thread_safe"
+  download_strategy: "thread_safe"  # 推荐使用thread_safe
+
+# 工具二：标签生成服务 LLM配置
+tag_generation_llm:
+  # API配置
+  api_key: "sk-123456"  # 您的API密钥
+  
+  # 模型配置
+  model: "gemini-2.5-pro"  # 支持的模型: gemini-2.5-pro, gemini-2.0-flash, gpt-4, etc.
+  
+  # API类型配置: "openai_compatible" 或 "gemini_native"
+  api_type: "gemini_native"
+  
+  # OpenAI兼容API配置
+  openai_compatible:
+    base_url: "https://generativelanguage.googleapis.com/v1beta/openai"
+    
+  # Gemini原生API配置
+  gemini_native:
+    base_url: "http://localhost:3001/proxy/gemini-free"
+  
+  # PDF处理配置
+  pdf_processing:
+    # PDF处理方式: "extract_text" 或 "upload_file"
+    method: "extract_text"  # extract_text: 使用PyMuPDF提取文字; upload_file: 上传文件到Gemini
+    
+    # 文件上传配置（仅在method为upload_file且使用gemini时有效）
+    upload:
+      # 上传方式: "base64" 或 "resumable"
+      method: "base64"  # base64: 小文件(<20MB); resumable: 大文件(>=20MB)
+      # 强制使用resumable上传的文件大小阈值（字节）
+      resumable_threshold: 19971520  # 20MB
+  
+  # 生成参数
+  max_tokens: 4000
+  temperature: 0.1
+
+# 工具三：批量标注服务 LLM配置
+batch_tagging_llm:
+  # API配置
+  api_key: "sk-123456"  # 您的API密钥
+  
+  # 模型配置
+  model: "gemini-2.5-pro"  # 支持的模型: gemini-2.5-pro, gemini-2.0-flash, gpt-4, etc.
+  
+  # API类型配置: "openai_compatible" 或 "gemini_native"
+  api_type: "gemini_native"
+  
+  # OpenAI兼容API配置
+  openai_compatible:
+    base_url: "https://generativelanguage.googleapis.com/v1beta/openai"
+    
+  # Gemini原生API配置
+  gemini_native:
+    base_url: "http://localhost:3001/proxy/gemini-free"
+  
+  # PDF处理配置
+  pdf_processing:
+    # PDF处理方式: "extract_text" 或 "upload_file"
+    method: "extract_text"  # extract_text: 使用PyMuPDF提取文字; upload_file: 上传文件到Gemini
+    
+    # 文件上传配置（仅在method为upload_file且使用gemini时有效）
+    upload:
+      # 上传方式: "base64" 或 "resumable"
+      method: "base64"  # base64: 小文件(<20MB); resumable: 大文件(>=20MB)
+      # 强制使用resumable上传的文件大小阈值（字节）
+      resumable_threshold: 19971520  # 20MB
+  
+  # 生成参数
+  max_tokens: 4000
+  temperature: 0.1
+  batch_size: 20
+  
+  # 重试配置
+  max_retry_attempts: 10  # 每个错误的最大重试次数

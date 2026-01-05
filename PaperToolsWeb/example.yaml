@@ -1,0 +1,60 @@
+results:
+- article_title: 'Humanoid locomotion and manipulation: Current progress and challenges
+    in control, planning, and learning'
+  model_used: gemini-2.5-flash
+  pdf_file: Humanoid_locomotion_and_manipulation_Current_progress_and_challenges_in_control,_planning,_and_learning.pdf
+  processing_time: 20.58
+  tags:
+  - confidence_score: 1.0
+    explanation: The paper frequently discusses "embodied intelligence" and "embodied
+      systems" in the context of humanoid robots, particularly in relation to scaling
+      human data for motor and cognitive skills and the development of Robot Foundation
+      Models (RFMs) for physical interaction. For example, Section I states, "scaling
+      human data and computational resources for humanoid embodiment is potentially
+      a fast route to embodied intelligence."
+    relevant_sections:
+    - I. INTRODUCTION, Paragraph 4
+    - VIII. FOUNDATION MODELS FOR HUMANOID ROBOTS, Paragraph 2
+    - VIII. FOUNDATION MODELS FOR HUMANOID ROBOTS, Section B
+    tag: Embodied AI
+  - confidence_score: 0.9
+    explanation: The paper extensively covers the application and building of Foundation
+      Models (FMs) for humanoid robots, which are defined as "large pre-trained models."
+      It notes that low-level policies are "conditioned on language and/or image inputs,
+      often tokenized with pre-trained text or image encoders from LLMs or VLMs,"
+      indicating the use of pre-trained models as backbones for robotic control.
+    relevant_sections:
+    - VIII. FOUNDATION MODELS FOR HUMANOID ROBOTS, Paragraph 1
+    - VIII. FOUNDATION MODELS FOR HUMANOID ROBOTS, Section A
+    - VIII. FOUNDATION MODELS FOR HUMANOID ROBOTS, Section B, Paragraph 1
+    tag: Uses Pre-trained Backbone
+session_info:
+  completed_at: '2025-08-21T11:53:25.905921'
+  processed_articles: 207
+  session_id: 1
+  started_at: '2025-08-21T10:43:51.885919'
+  tags_used:
+  - explanation: This paper introduces LIBERO, a new benchmark for lifelong learning
+      in robot manipulation, rather than being a survey of existing works.
+    tag: Benchmark Paper
+  - explanation: The research focuses on lifelong learning for robot manipulation
+      tasks, which is a core area of Embodied AI.
+    tag: Embodied AI
+  - explanation: The paper's central theme is lifelong learning for decision-making
+      (LLDM), investigating knowledge transfer, forward transfer, and catastrophic
+      forgetting in robot agents.
+    tag: Lifelong Learning
+  - explanation: All experiments are conducted in the Robosuite simulation environment.
+      The paper does not contain experiments or photos with physical robots.
+    tag: Simulation Experiment
+  - explanation: 'This paper introduces the LIBERO benchmark and conducts all its
+      experiments on the four task suites provided by it: LIBERO-SPATIAL, LIBERO-OBJECT,
+      LIBERO-GOAL, and LIBERO-100.'
+    tag: LIBERO Benchmark
+  - explanation: The policy networks utilize pretrained language models (BERT) to
+      encode task instructions. Furthermore, one of the key research questions investigated
+      is the effect of supervised pretraining of vision backbones on downstream lifelong
+      learning performance.
+    tag: Uses Pre-trained Backbone
+  task_id: libero_benchmarking_knowledge_transfer_for_lifelong_robot_learning
+  total_articles: 207
